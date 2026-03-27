@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Signal — Science & Technology</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e11;
+      --surface: #17171c;
+      --border: #2a2a35;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --tag-ai: #6c63ff22;
+      --tag-ai-text: #a09bff;
+      --tag-space: #0093ff22;
+      --tag-space-text: #5bc0ff;
+      --tag-bio: #00d4aa22;
+      --tag-bio-text: #00d4aa;
+      --tag-geo: #ff8c4222;
+      --tag-geo-text: #ffaa70;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(14,14,17,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .date-badge {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+    }
+
+    /* NAV STRIP */
+    .nav-strip {
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+    }
+
+    .nav-strip a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 12px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-strip a.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-strip a:hover { color: var(--text); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #1a1040 0%, #0d2b45 50%, #0a3d2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .hero-body { padding: 28px; }
+
+    .hero-body .tag {
+      display: inline-block;
+      background: var(--tag-ai);
+      color: var(--tag-ai-text);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .hero-body h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-body p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    .hero-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .section-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ARTICLE CARDS */
+    .articles { display: flex; flex-direction: column; gap: 0; }
+
+    .article {
+      display: grid;
+      grid-template-columns: 1fr 80px;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .article:last-child { border-bottom: none; }
+
+    .article-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tag.ai { background: var(--tag-ai); color: var(--tag-ai-text); }
+    .tag.space { background: var(--tag-space); color: var(--tag-space-text); }
+    .tag.bio { background: var(--tag-bio); color: var(--tag-bio-text); }
+    .tag.geo { background: var(--tag-geo); color: var(--tag-geo-text); }
+
+    .article h3 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 6px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .article h3:hover { color: var(--accent); }
+
+    .article p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .article-meta {
+      font-size: 11px;
+      color: #555566;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* SIDEBAR */
+    aside { display: flex; flex-direction: column; gap: 28px; }
+
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .sidebar-card h3 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trending-item {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .trending-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .trending-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      min-width: 28px;
+    }
+
+    .trending-item h4 {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .trending-item h4:hover { color: var(--accent); }
+
+    .trending-item p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* TICKER */
+    .ticker-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .ticker-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: #4e46e5;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      z-index: 2;
+      color: white;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+      padding-left: calc(100% + 200px);
+    }
+
+    .ticker-track span {
+      font-size: 13px;
+      color: white;
+      font-weight: 500;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: linear-gradient(135deg, #1a1040, #0d1f35);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .newsletter h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .newsletter p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .newsletter input {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .newsletter input:focus { border-color: var(--accent); }
+
+    .newsletter button {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .newsletter button:hover { background: #5a52e0; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    footer p { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+      header { padding: 0 20px; }
+      .tagline { display: none; }
+      .nav-strip { padding: 0 20px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE</div>
+    <div class="ticker-track">
+      <span>🤖 SoftBank secures $40B loan for OpenAI investment</span>
+      <span>🍎 Apple to open Siri to rival AI models in iOS 27</span>
+      <span>🌋 Supervolcano quietly recharging, scientists tracking</span>
+      <span>🪐 ML model discovers dozens of new exoplanets in TESS data</span>
+      <span>🧬 Microscopic antibody fragments can now work inside human cells</span>
+      <span>🦕 Baby dinosaur fossil from Korea reveals growth secrets via CT scan</span>
+      <span>☀️ Rechargeable solar heat battery stores sunlight for later release</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="logo">The<span> Signal</span></div>
+    </div>
+    <div class="tagline">Science & Technology</div>
+    <div class="date-badge">📅 Friday, March 27, 2026</div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav-strip">
+    <a href="#" class="active">All</a>
+    <a href="#">Artificial Intelligence</a>
+    <a href="#">Space</a>
+    <a href="#">Biology</a>
+    <a href="#">Earth Science</a>
+    <a href="#">Physics</a>
+    <a href="#">Tech Industry</a>
+    <a href="#">Climate</a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="container">
+    <main>
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-img">🤖💰</div>
+        <div class="hero-body">
+          <span class="tag">AI · Industry</span>
+          <h1>SoftBank Locks in $40 Billion War Chest to Double Down on OpenAI</h1>
+          <p>SoftBank has secured a $40 billion bridge loan — arranged with JPMorgan, Goldman Sachs, Mizuho, SMBC, and MUFG — to fund further investments in OpenAI through March 2027. The move signals that AI leadership is no longer just a model race: it's a financing race, and the winners are those who can raise tens of billions for compute, infrastructure, and distribution simultaneously.</p>
+          <div class="hero-meta">
+            <span>📰 Reuters</span>
+            <span>🕒 Today</span>
+            <span>⏱ 4 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLES -->
+      <div class="section-header">
+        <div class="dot"></div>
+        <h2>Top Stories</h2>
+      </div>
+
+      <div class="articles">
+
+        <div class="article">
+          <div>
+            <span class="tag ai">AI</span>
+            <h3>Apple Plans to Turn Siri Into an AI Gateway, Opening It to Gemini, Claude & More</h3>
+            <p>Apple is repositioning the iPhone as an AI platform in iOS 27 — routing questions across multiple competing models rather than relying solely on its own Siri stack. A major strategic shift that could reshape the value of device-level distribution.</p>
+            <div class="article-meta">
+              <span>Bloomberg</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🍎</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag space">Space</span>
+            <h3>Machine Learning Discovers Dozens of New Alien Planets Hidden in TESS Data</h3>
+            <p>By applying ML to vast TESS telescope datasets, researchers have built one of the most comprehensive exoplanet catalogs yet, uncovering signals that traditional methods had missed entirely.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🪐</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag bio">Biology</span>
+            <h3>Microscopic Medicines That Work Inside Human Cells Unlock New Alzheimer's Treatments</h3>
+            <p>Scientists have developed a new class of microscopic antibody fragments capable of functioning inside human cells — a potential breakthrough for Alzheimer's disease and other conditions where the target is intracellular.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>4 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🧬</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag geo">Earth Science</span>
+            <h3>A Supervolcano That Once Shook the Earth Is Quietly Recharging</h3>
+            <p>Scientists are finally seeing how magma is accumulating beneath a once-active supervolcano. The recharge process is slow, but the imaging resolution is now detailed enough to track it in near real-time.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🌋</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag space">Space</span>
+            <h3>Having a Baby in Space May Be Far More Complicated Than We Thought</h3>
+            <p>New research raises serious concerns about human reproduction in microgravity and radiation environments — with implications for long-duration missions to Mars and beyond.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🚀</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag bio">Biology</span>
+            <h3>High-Altitude Survival Gene Points to a Natural Treatment for Nerve Damage</h3>
+            <p>A mutation common in high-altitude populations may hold the key to repairing nerve damage naturally. Scientists are now investigating whether the pathway it activates can be targeted therapeutically.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>4 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🧠</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag ai">AI</span>
+            <h3>Breakthrough Holographic System Uses AI and Multidimensional Light to Store Vastly More Data</h3>
+            <p>A new storage architecture combining AI-driven encoding with holographic multidimensional light could dramatically increase data density — a potential answer to the looming storage crunch driven by AI training sets.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">💾</div>
+        </div>
+
+        <div class="article">
+          <div>
+            <span class="tag geo">Earth Science</span>
+            <h3>Ancient Rocks Reveal Early Earth Was Geologically Active Far Earlier Than Thought</h3>
+            <p>New analysis of ancient rock formations challenges the long-held view that early Earth was geologically still. Plate tectonic activity may have begun hundreds of millions of years earlier than current models suggest.</p>
+            <div class="article-meta">
+              <span>SciTechDaily</span>
+              <span>·</span>
+              <span>Today</span>
+              <span>·</span>
+              <span>3 min read</span>
+            </div>
+          </div>
+          <div class="article-icon">🌍</div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+
+      <div class="sidebar-card">
+        <h3>🔥 Trending Now</h3>
+        <div class="trending-item">
+          <div class="trending-num">01</div>
+          <div>
+            <h4>SoftBank's $40B OpenAI bet</h4>
+            <p>AI funding · Reuters</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">02</div>
+          <div>
+            <h4>Apple opens Siri to rival AIs</h4>
+            <p>Apple · Bloomberg</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">03</div>
+          <div>
+            <h4>New exoplanets found in TESS data</h4>
+            <p>Space · SciTechDaily</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">04</div>
+          <div>
+            <h4>Supervolcano quietly recharging</h4>
+            <p>Earth Science · SciTechDaily</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">05</div>
+          <div>
+            <h4>Intracellular antibody fragments</h4>
+            <p>Biology · SciTechDaily</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="newsletter">
+        <h3>📡 Stay in the Signal</h3>
+        <p>Daily briefings on science & tech, no noise.</p>
+        <input type="email" placeholder="your@email.com" />
+        <button>Subscribe Free →</button>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>📊 Today's Numbers</h3>
+        <div class="trending-item">
+          <div class="trending-num" style="font-size:16px">$40B</div>
+          <div>
+            <h4>SoftBank loan for OpenAI</h4>
+            <p>Largest AI funding deal of 2026</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num" style="font-size:16px">27</div>
+          <div>
+            <h4>New exoplanets discovered</h4>
+            <p>Via ML analysis of TESS data</p>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num" style="font-size:16px">80yr</div>
+          <div>
+            <h4>Old theory challenged</h4>
+            <p>On turbulent energy transfer in physics</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>
+    <p>© 2026 The Signal · All stories sourced from Reuters, Bloomberg, SciTechDaily</p>
+    <p>Generated by Toshi 🦖 · Data current as of March 27, 2026</p>
+  </footer>
+
+</body>
+</html>
